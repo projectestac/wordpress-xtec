@@ -139,6 +139,8 @@ class script_replace_url extends agora_script_base {
             'widget_xtec_widget',
             'widget_grup_classe_widget',
             'theme_mods_astra',
+            'astra-settings',
+            'widget_media_image',
         ];
 
         foreach ($options as $option) {
@@ -204,6 +206,11 @@ class script_replace_url extends agora_script_base {
 
     private function replaceTree($search = '', $replace = '', $array = false) {
         if (empty($search) || empty($replace)) {
+            return $array;
+        }
+
+        // Keep the type of the values that are not strings (booleans, integers...), because str_replace() converts them to strings
+        if (!is_array($array) && !is_string($array)) {
             return $array;
         }
 
