@@ -14,13 +14,19 @@ class script_upgrade extends agora_script_base {
         $this->output('Versió de la base dades: ' . get_option('db_version'));
         $this->output('Versió dels fitxers: ' . $wp_db_version );
 
-        if ((get_option('db_version') !== $wp_db_version) || !is_blog_installed()) {
+        if (((int)get_option('db_version') !== $wp_db_version) || !is_blog_installed()) {
             $_GET['step'] = 1;
+
+            // upgrade.php is a web page and sends HTTP headers, which are useless in CLI. As there is previous output, PHP would
+            // show a warning. Any other warning is processed as usual.
+            set_error_handler(static fn($errno, $errstr) => str_contains($errstr, 'headers already sent'), E_WARNING);
 
             // Update WordPress and send all output to a buffer
             ob_start();
             require_once ABSPATH . 'wp-admin/upgrade.php';
             $output = ob_get_clean();
+
+            restore_error_handler();
 
             // Process the HTML code to extract the content of header h1
             $DOM = new DOMDocument;
