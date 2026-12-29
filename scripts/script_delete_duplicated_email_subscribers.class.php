@@ -5,7 +5,7 @@ require_once('agora_script_base.class.php');
 class script_delete_duplicated_email_subscribers extends agora_script_base {
 
     public $title = "Elimina duplicats al mòdul email subscribers";
-    public $info = "Afegeix un cron al WordPress que s'executa diàriament i esborra els registres duplicats del mòdul email subscribers";
+    public $info = "Esborra immediatament els registres duplicats de les taules del mòdul email subscribers. No programa cap tasca";
 
     protected function _execute($params = []) {
 
