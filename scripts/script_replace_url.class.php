@@ -97,12 +97,6 @@ class script_replace_url extends agora_script_base {
             ],
         ];
 
-        // Email Subscribers
-        $table_name = $wpdb->prefix . 'es_pluginconfig';
-        if ($wpdb->get_var("SHOW TABLES LIKE '$table_name'") === $table_name) { // Check for table existence
-            $replace['es_pluginconfig'] = ['es_c_optinlink' => false, 'es_c_unsublink' => false];
-        }
-
         foreach ($replace as $tablename => $fields) {
             foreach ($fields as $fieldname => $and) {
                 if ($replaceURL && !$this->replace_sql($tablename, $fieldname, $replaceURL, $siteURL, $and)) {
